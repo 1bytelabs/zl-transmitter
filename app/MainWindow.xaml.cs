@@ -381,7 +381,17 @@ public partial class MainWindow : Window
         if (!ApplySelectedTarget()) { MessageBox.Show(this, Loc.T("Selecione uma fonte de captura válida."), "ZL Transmitter"); return; }
         if (!_ndiReady.GetAwaiter().GetResult() || !_sender.Open(name))
         {
-            SetStatus("Erro ao iniciar o envio NDI", "Verifique se o runtime NDI está na pasta do programa.");
+            if (NdiSender.RuntimeDirectory() is null)
+            {
+                SetStatus("NDI Runtime não encontrado", "Instale o NDI Runtime (gratuito) para transmitir.");
+                if (MessageBox.Show(this, Loc.T("Para transmitir, instale o NDI Runtime (gratuito). Abrir a página de download?"),
+                        "ZL Transmitter", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+                    Process.Start(new ProcessStartInfo(NdiSender.RedistUrl) { UseShellExecute = true });
+            }
+            else
+            {
+                SetStatus("Erro ao iniciar o envio NDI", "Verifique se o NDI Runtime está instalado e tente de novo.");
+            }
             return;
         }
 
@@ -851,10 +861,8 @@ public partial class MainWindow : Window
     private void Licenses_Click(object sender, RoutedEventArgs e)
     {
         MessageBox.Show(this,
-            "ZL Transmitter\n\n" +
-            "NDI® é uma tecnologia da Vizrt NDI AB, usada sob o SDK NDI. Este programa não tem parceria nem é afiliado à Vizrt NDI AB.\n\n" +
-            "Tela virtual: VirtualDrivers Virtual-Display-Driver (MttVDD), licença MIT.",
-            "Licenças", MessageBoxButton.OK, MessageBoxImage.Information);
+            Loc.T("ZL Transmitter\n\nNDI® é uma tecnologia da Vizrt NDI AB, usada sob o SDK NDI. NDI® é uma marca registrada da Vizrt NDI AB. Este programa não tem parceria nem é afiliado à Vizrt NDI AB.\n\nTela virtual: VirtualDrivers Virtual-Display-Driver (MttVDD), licença MIT.\n\nO NDI Runtime não vem com o programa: ele é instalado à parte, pelo link oficial da Vizrt NDI AB."),
+            Loc.T("Licenças"), MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     // ---------- bandeja ----------

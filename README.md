@@ -18,9 +18,10 @@ Aplicativo da [1Byte Labs](https://github.com/1bytelabs). Gratuito e de código 
 - Português, inglês e espanhol
 
 ## Instalação
-1. Baixe o **ZLTransmitter-Setup** da [última versão](https://github.com/1bytelabs/zl-transmitter/releases/latest).
-2. Execute o instalador e aceite o pedido de administrador do Windows.
-3. Abra o ZL Transmitter pelo atalho do menu Iniciar ou da área de trabalho.
+1. Instale o **NDI Runtime** (gratuito), pelo [link oficial da Vizrt NDI AB](https://ndi.link/NDIRedistV6). Ele é necessário para transmitir e não vem com o ZL Transmitter.
+2. Baixe o **ZLTransmitter-Setup** da [última versão](https://github.com/1bytelabs/zl-transmitter/releases/latest).
+3. Execute o instalador e aceite o pedido de administrador do Windows.
+4. Abra o ZL Transmitter pelo atalho do menu Iniciar ou da área de trabalho.
 
 Para atualizar, abra o programa e use **Sobre → Procurar atualização**. O programa só avisa e leva você à página da versão nova; nada é instalado sem você mandar.
 
@@ -30,7 +31,7 @@ O botão de fechar (X) só esconde o programa na bandeja. Para sair de vez, use 
 A tela virtual usa o driver [Virtual-Display-Driver](https://github.com/VirtualDrivers/Virtual-Display-Driver) (MttVDD, licença MIT), incluído no instalador. Na aba **Configurar tela virtual** você ativa, desativa ou remove o driver, e escolhe se a tela é desativada ao sair do programa. Depois de reiniciar o computador, a tela volta desativada.
 
 ## Requisitos
-Windows 10 ou 11, 64 bits.
+Windows 10 ou 11, 64 bits, e o [NDI Runtime](https://ndi.link/NDIRedistV6) instalado.
 
 O instalador ainda não tem assinatura digital do editor: o Windows pode mostrar o aviso de editor desconhecido.
 
@@ -48,7 +49,7 @@ dotnet publish app\ZLTransmitter.csproj -c Release -r win-x64 --self-contained f
 O instalador é gerado pelo `installer\zl-transmitter.iss` no Inno Setup 6.
 
 ## Aviso sobre NDI
-NDI® é uma tecnologia da Vizrt NDI AB, usada sob o SDK NDI. Este programa não tem parceria nem é afiliado à Vizrt NDI AB.
+NDI® é uma tecnologia da Vizrt NDI AB, usada sob o SDK NDI. NDI® é uma marca registrada da Vizrt NDI AB. Este programa não tem parceria nem é afiliado à Vizrt NDI AB.
 
 ## Licença
 [MIT](LICENSE). Os componentes de terceiros mantêm as próprias licenças, listados em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

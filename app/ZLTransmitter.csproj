@@ -13,7 +13,7 @@
     <PlatformTarget>x64</PlatformTarget>
     <AssemblyName>ZL Transmitter</AssemblyName>
     <RootNamespace>ZLTransmitter</RootNamespace>
-    <Version>0.6.0</Version>
+    <Version>0.6.1</Version>
     <Product>ZL Transmitter</Product>
     <Company>1Byte Labs</Company>
     <SelfContained>false</SelfContained>
@@ -22,7 +22,6 @@
   <ItemGroup>
     <Resource Include="zl-transmitter.png" />
     <Resource Include="1byte-simbolo.png" />
-    <None Include="lib\Processing.NDI.Lib.x64.dll" CopyToOutputDirectory="PreserveNewest" Link="Processing.NDI.Lib.x64.dll" />
     <None Include="virtual-display\**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 

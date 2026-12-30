@@ -12,3 +12,4 @@ release-novidades.txt
 zl-transmitter.json
 .vs/
 *.user
+app/lib/

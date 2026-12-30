@@ -1,3 +1,4 @@
+using System.IO;
 using System.Runtime.InteropServices;
 using ZLTransmitter.Native;
 
@@ -11,7 +12,33 @@ public sealed class NdiSender : IDisposable
 
     public bool IsOpen => _instance != IntPtr.Zero;
 
-    public static bool InitializeRuntime() => NdiNative.NDIlib_initialize();
+    public const string RedistUrl = "https://ndi.link/NDIRedistV6";
+    private const string RuntimeFile = "Processing.NDI.Lib.x64.dll";
+
+    // Procura o NDI Runtime instalado no computador (não vem junto com o programa).
+    // Ordem: variáveis NDI_RUNTIME_DIR_V6 / V5 e, por último, a pasta padrão da instalação.
+    public static string? RuntimeDirectory()
+    {
+        foreach (var variable in new[] { "NDI_RUNTIME_DIR_V6", "NDI_RUNTIME_DIR_V5" })
+        {
+            var dir = Environment.GetEnvironmentVariable(variable);
+            if (!string.IsNullOrEmpty(dir) && File.Exists(Path.Combine(dir, RuntimeFile))) return dir;
+        }
+        const string standard = @"C:\Program Files\NDI\NDI 6 Runtime\v6";
+        return File.Exists(Path.Combine(standard, RuntimeFile)) ? standard : null;
+    }
+
+    public static bool InitializeRuntime()
+    {
+        var dir = RuntimeDirectory();
+        if (dir is not null) SetDllDirectory(dir);
+        try { return NdiNative.NDIlib_initialize(); }
+        catch (DllNotFoundException) { return false; }
+        catch (EntryPointNotFoundException) { return false; }
+    }
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool SetDllDirectory(string lpPathName);
 
     public bool Open(string sourceName)
     {

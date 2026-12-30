@@ -130,9 +130,15 @@ public static class Loc
         Add("Site", "Website", "Sitio");
         Add("Componentes usados", "Components used", "Componentes usados");
         Add("Licenças", "Licenses", "Licencias");
-        Add("ZL Transmitter\n\nNDI® é uma tecnologia da Vizrt NDI AB, usada sob o SDK NDI. Este programa não tem parceria nem é afiliado à Vizrt NDI AB.\n\nTela virtual: VirtualDrivers Virtual-Display-Driver (MttVDD), licença MIT.", "ZL Transmitter\n\nNDI® is a technology of Vizrt NDI AB, used under the NDI SDK. This program has no partnership with and is not affiliated with Vizrt NDI AB.\n\nVirtual display: VirtualDrivers Virtual-Display-Driver (MttVDD), MIT license.", "ZL Transmitter\n\nNDI® es una tecnología de Vizrt NDI AB, usada bajo el SDK de NDI. Este programa no tiene asociación ni es afiliado de Vizrt NDI AB.\n\nPantalla virtual: VirtualDrivers Virtual-Display-Driver (MttVDD), licencia MIT.");
+        Add("ZL Transmitter\n\nNDI® é uma tecnologia da Vizrt NDI AB, usada sob o SDK NDI. NDI® é uma marca registrada da Vizrt NDI AB. Este programa não tem parceria nem é afiliado à Vizrt NDI AB.\n\nTela virtual: VirtualDrivers Virtual-Display-Driver (MttVDD), licença MIT.\n\nO NDI Runtime não vem com o programa: ele é instalado à parte, pelo link oficial da Vizrt NDI AB.", "ZL Transmitter\n\nNDI® is a technology of Vizrt NDI AB, used under the NDI SDK. NDI® is a registered trademark of Vizrt NDI AB. This program has no partnership with and is not affiliated with Vizrt NDI AB.\n\nVirtual display: VirtualDrivers Virtual-Display-Driver (MttVDD), MIT license.\n\nThe NDI Runtime does not come with the program: it is installed separately, from the official Vizrt NDI AB link.", "ZL Transmitter\n\nNDI® es una tecnología de Vizrt NDI AB, usada bajo el SDK de NDI. NDI® es una marca registrada de Vizrt NDI AB. Este programa no tiene asociación ni es afiliado de Vizrt NDI AB.\n\nPantalla virtual: VirtualDrivers Virtual-Display-Driver (MttVDD), licencia MIT.\n\nEl NDI Runtime no viene con el programa: se instala por separado, desde el enlace oficial de Vizrt NDI AB.");
+        Add("Licenças", "Licenses", "Licencias");
         Add("Um produto 1Byte Labs", "A 1Byte Labs product", "Un producto de 1Byte Labs");
 
+        Add("NDI Runtime não encontrado", "NDI Runtime not found", "NDI Runtime no encontrado");
+        Add("Instale o NDI Runtime (gratuito) para transmitir.", "Install the NDI Runtime (free) to transmit.", "Instala el NDI Runtime (gratuito) para transmitir.");
+        Add("Para transmitir, instale o NDI Runtime (gratuito). Abrir a página de download?", "To transmit, install the NDI Runtime (free). Open the download page?", "Para transmitir, instala el NDI Runtime (gratuito). ¿Abrir la página de descarga?");
+        Add("Erro ao iniciar o envio NDI", "Error starting NDI sending", "Error al iniciar el envío NDI");
+        Add("Verifique se o NDI Runtime está instalado e tente de novo.", "Check that the NDI Runtime is installed and try again.", "Revisa que el NDI Runtime esté instalado e inténtalo de nuevo.");
         Add("Mostrar", "Show", "Mostrar");
         Add("Ocultar", "Hide", "Ocultar");
         Add("Sair", "Exit", "Salir");
