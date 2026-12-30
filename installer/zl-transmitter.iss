@@ -1,7 +1,7 @@
 ; Instalador do ZL Transmitter, feito a partir do modelo do Padrão de instalador ZL.
 ; Compile com o Inno Setup 6 (ISCC.exe) a partir desta pasta.
 #define Nome     "ZL Transmitter"
-#define Versao   "0.6.1"
+#define Versao   "0.6.0"
 #define Exe      "ZL Transmitter.exe"
 #define Publish  "build\publish"           ; pasta com o programa pronto
 #define Icone    "icon.ico"                ; gerado a partir da logo do programa
