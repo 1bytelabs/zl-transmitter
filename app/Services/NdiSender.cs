@@ -12,11 +12,16 @@ public sealed class NdiSender : IDisposable
 
     public bool IsOpen => _instance != IntPtr.Zero;
 
-    public const string RedistUrl = "https://ndi.link/NDIRedistV6";
+    // Página da última release no GitHub, que traz o passo a passo de instalação (com o link do NDI Runtime).
+    public const string GuideUrl = "https://github.com/1bytelabs/zl-transmitter/releases/latest";
     private const string RuntimeFile = "Processing.NDI.Lib.x64.dll";
 
     // Procura o NDI Runtime instalado no computador (não vem junto com o programa).
     // Ordem: variáveis NDI_RUNTIME_DIR_V6 / V5 e, por último, a pasta padrão da instalação.
+    // Runtime disponível: instalado no computador ou ainda na pasta do programa (versões antigas).
+    public static bool RuntimeInstalled() =>
+        RuntimeDirectory() is not null || File.Exists(Path.Combine(AppContext.BaseDirectory, RuntimeFile));
+
     public static string? RuntimeDirectory()
     {
         foreach (var variable in new[] { "NDI_RUNTIME_DIR_V6", "NDI_RUNTIME_DIR_V5" })

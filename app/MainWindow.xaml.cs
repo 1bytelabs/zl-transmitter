@@ -73,7 +73,21 @@ public partial class MainWindow : Window
         _loading = false;
 
         if (_settings.CheckUpdatesOnStart) _ = CheckUpdateAsync(manual: false);
+        // Ao abrir a janela (não no construtor), para o aviso aparecer depois que ela estiver na tela.
+        Loaded += (_, _) => { if (!NdiSender.RuntimeInstalled()) ShowMissingRuntime(askOnOpen: true); };
     }
+
+    // Aviso do NDI Runtime: ao abrir o programa e, de novo, ao tentar transmitir sem ele.
+    private void ShowMissingRuntime(bool askOnOpen)
+    {
+        SetStatus("NDI Runtime não encontrado", "Instale o NDI Runtime (gratuito) para transmitir.");
+        if (!askOnOpen) return;
+        if (MessageBox.Show(this, Loc.T("Para transmitir, instale o NDI Runtime (gratuito). Ver o passo a passo no GitHub?"),
+                "ZL Transmitter", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+            OpenGuide();
+    }
+
+    private static void OpenGuide() => Process.Start(new ProcessStartInfo(NdiSender.GuideUrl) { UseShellExecute = true });
 
     // ---------- idioma ----------
     // Textos da tela guardados no português original, para poder traduzir de novo a qualquer momento.
@@ -381,12 +395,9 @@ public partial class MainWindow : Window
         if (!ApplySelectedTarget()) { MessageBox.Show(this, Loc.T("Selecione uma fonte de captura válida."), "ZL Transmitter"); return; }
         if (!_ndiReady.GetAwaiter().GetResult() || !_sender.Open(name))
         {
-            if (NdiSender.RuntimeDirectory() is null)
+            if (!NdiSender.RuntimeInstalled())
             {
-                SetStatus("NDI Runtime não encontrado", "Instale o NDI Runtime (gratuito) para transmitir.");
-                if (MessageBox.Show(this, Loc.T("Para transmitir, instale o NDI Runtime (gratuito). Abrir a página de download?"),
-                        "ZL Transmitter", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
-                    Process.Start(new ProcessStartInfo(NdiSender.RedistUrl) { UseShellExecute = true });
+                ShowMissingRuntime(askOnOpen: true);
             }
             else
             {

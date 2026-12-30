@@ -136,7 +136,7 @@ public static class Loc
 
         Add("NDI Runtime não encontrado", "NDI Runtime not found", "NDI Runtime no encontrado");
         Add("Instale o NDI Runtime (gratuito) para transmitir.", "Install the NDI Runtime (free) to transmit.", "Instala el NDI Runtime (gratuito) para transmitir.");
-        Add("Para transmitir, instale o NDI Runtime (gratuito). Abrir a página de download?", "To transmit, install the NDI Runtime (free). Open the download page?", "Para transmitir, instala el NDI Runtime (gratuito). ¿Abrir la página de descarga?");
+        Add("Para transmitir, instale o NDI Runtime (gratuito). Ver o passo a passo no GitHub?", "To transmit, install the NDI Runtime (free). See the step-by-step guide on GitHub?", "Para transmitir, instala el NDI Runtime (gratuito). ¿Ver el paso a paso en GitHub?");
         Add("Erro ao iniciar o envio NDI", "Error starting NDI sending", "Error al iniciar el envío NDI");
         Add("Verifique se o NDI Runtime está instalado e tente de novo.", "Check that the NDI Runtime is installed and try again.", "Revisa que el NDI Runtime esté instalado e inténtalo de nuevo.");
         Add("Mostrar", "Show", "Mostrar");

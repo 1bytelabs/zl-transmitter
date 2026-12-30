@@ -91,6 +91,7 @@ Source: "side_pt.bmp"; DestDir: "{tmp}"; DestName: "side_es.bmp"; Flags: dontcop
 
 [InstallDelete]
 Type: files; Name: "{app}\virtual-display\VDD Control.exe"
+Type: files; Name: "{app}\Processing.NDI.Lib.x64.dll"
 
 [Icons]
 Name: "{group}\{#Nome}"; Filename: "{app}\{#Exe}"; WorkingDir: "{app}"
