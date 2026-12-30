@@ -12,9 +12,10 @@ Envia a tela deste computador pela rede local, em NDI, para qualquer receptor co
 - Aba Como usar e nova aba Sobre no padrão 1Byte Labs
 
 ### Como instalar
-1. Baixe `ZLTransmitter-Setup-0.6.0.exe` em **Assets**, abaixo.
-2. Execute o instalador e aceite o pedido de administrador do Windows.
-3. Se já tiver uma versão antiga, abra o programa e use **Sobre → Procurar atualização**.
+1. Instale o [NDI Runtime](https://ndi.link/NDIRedistV6) (gratuito). Ele é necessário para transmitir e não vem com o programa.
+2. Baixe `ZLTransmitter-Setup-0.6.0.exe` em **Assets**, abaixo.
+3. Execute o instalador e aceite o pedido de administrador do Windows.
+4. Se já tiver uma versão antiga, abra o programa e use **Sobre → Procurar atualização**.
 
 ### Capturas
 ![Tela principal: fonte, acesso, privacidade, áudio e tela virtual](https://raw.githubusercontent.com/1bytelabs/zl-transmitter/main/assets/captura-principal.png)
