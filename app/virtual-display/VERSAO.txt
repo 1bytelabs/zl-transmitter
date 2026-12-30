@@ -1,0 +1,8 @@
+﻿Driver de tela virtual: VirtualDrivers Virtual-Display-Driver
+Versão: 26.12.3.103 (release 26.12.3, de 03/12/2026)
+Origem: https://github.com/VirtualDrivers/Virtual-Display-Driver/releases/tag/26.12.3
+Arquivo: VirtualDisplayDriver-x64.Driver.Only.zip (somente os arquivos do driver)
+Licença: MIT (LICENSE-VIRTUAL-DISPLAY.txt)
+
+Para atualizar: baixar a release mais nova, substituir MttVDD.inf, MttVDD.cat, MttVDD.dll
+e vdd_settings.xml nesta pasta, e atualizar esta versão.
