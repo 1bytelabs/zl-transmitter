@@ -62,4 +62,4 @@ NDI® é uma tecnologia da Vizrt NDI AB, usada sob o SDK NDI. NDI® é uma marca
 [MIT](LICENSE). Os componentes de terceiros mantêm as próprias licenças, listados em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Nome e logo
-O nome "ZL Transmitter", a logo ZT e a marca 1Byte Labs pertencem à 1Byte Labs e **não fazem parte da licença MIT**. O código pode ser usado, modificado e distribuído conforme a licença, mas uma versão modificada precisa usar outro nome e outra logo, sem dar a entender que é oficial. Compartilhar o instalador oficial, sem alterações, é permitido.
+O nome "ZL Transmitter", a logo ZT, o nome "ZL Receiver", a logo ZR e a marca 1Byte Labs pertencem à 1Byte Labs e **não fazem parte da licença MIT**. O código pode ser usado, modificado e distribuído conforme a licença, mas uma versão modificada precisa usar outro nome e outra logo, sem dar a entender que é oficial. Compartilhar o instalador oficial, sem alterações, é permitido.
