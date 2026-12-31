@@ -30,6 +30,13 @@ O botão de fechar (X) só esconde o programa na bandeja. Para sair de vez, use 
 ## Tela virtual
 A tela virtual usa o driver [Virtual-Display-Driver](https://github.com/VirtualDrivers/Virtual-Display-Driver) (MttVDD, licença MIT), incluído no instalador. Na aba **Configurar tela virtual** você ativa, desativa ou remove o driver, e escolhe se a tela é desativada ao sair do programa. Depois de reiniciar o computador, a tela volta desativada.
 
+## ZL Receiver
+O **ZL Receiver** é o programa que recebe uma fonte NDI da rede local e mostra em tela cheia em um telão, projetor ou outra tela. Útil quando o lugar não tem um programa de apresentação, como ProPresenter ou Rolirix.
+
+Ele fica na mesma [release](https://github.com/1bytelabs/zl-transmitter/releases/latest) do ZL Transmitter, com o instalador `ZLReceiver-Setup`. Também precisa do NDI Runtime; se faltar, o programa avisa ao abrir e mostra o botão para essa página.
+
+Recursos: lista de fontes NDI da rede local, exibição em tela cheia no monitor escolhido com áudio, recorte ou mudança de formato da imagem (com opção de achatar), zoom e volume na prévia, e português, inglês e espanhol.
+
 ## Requisitos
 Windows 10 ou 11, 64 bits, e o [NDI Runtime](https://ndi.link/NDIRedistV6) instalado.
 
