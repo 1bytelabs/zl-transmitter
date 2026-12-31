@@ -1,0 +1,332 @@
+<Window x:Class="ZLReceiver.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ZL Receiver" Width="1000" Height="660" MinWidth="760" MinHeight="460"
+        Background="{DynamicResource BgBrush}" WindowStartupLocation="CenterScreen"
+        Icon="pack://application:,,,/zl-receiver.png"
+        Closing="Window_Closing">
+    <Grid Margin="22,18,22,14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Cabeçalho: nome à esquerda; apoio, ajuda, sobre, idioma e tema à direita -->
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontSize="26" FontWeight="Black" Foreground="{DynamicResource TxBrush}">ZL <Run Foreground="{DynamicResource AcBrush}">Receiver</Run></TextBlock>
+                    <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="99" Padding="9,2" Margin="10,8,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="VersionPill" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource MutBrush}"/>
+                    </Border>
+                </StackPanel>
+                <TextBlock x:Name="SubText" Text="Recepção NDI" Style="{StaticResource Hint}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="SupportBtn" Style="{StaticResource BtnPrimary}" Content="Apoiar projeto" Click="Support_Click" Margin="0,0,8,0"/>
+                <Button x:Name="HowBtn" Style="{StaticResource Btn}" Content="Como usar" Click="ShowHow_Click" Margin="0,0,8,0"/>
+                <Button x:Name="AboutBtn" Style="{StaticResource Btn}" Content="Sobre" Click="ShowAbout_Click" Margin="0,0,10,0"/>
+                <Border Background="{DynamicResource Panel2Brush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="3" Margin="0,0,10,0">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="LangPt" Style="{StaticResource SegRadio}" GroupName="Lang" Content="PT" ToolTip="Português" Checked="Lang_Checked" IsChecked="True"/>
+                        <RadioButton x:Name="LangEn" Style="{StaticResource SegRadio}" GroupName="Lang" Content="EN" ToolTip="English" Checked="Lang_Checked"/>
+                        <RadioButton x:Name="LangEs" Style="{StaticResource SegRadio}" GroupName="Lang" Content="ES" ToolTip="Español" Checked="Lang_Checked"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource Panel2Brush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="3">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="ThemeDark" Style="{StaticResource SegRadio}" GroupName="Theme" ToolTip="Tema escuro" Checked="Theme_Checked" IsChecked="True" Content="☾"/>
+                        <RadioButton x:Name="ThemeLight" Style="{StaticResource SegRadio}" GroupName="Theme" ToolTip="Tema claro" Checked="Theme_Checked" Content="☀"/>
+                        <RadioButton x:Name="ThemeSystem" Style="{StaticResource SegRadio}" GroupName="Theme" ToolTip="Seguir o Windows" Checked="Theme_Checked" Content="▭"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- Aviso do NDI Runtime (aparece ao abrir, se ele não estiver instalado) -->
+        <Border x:Name="RuntimeNotice" Grid.Row="1" Visibility="Collapsed" Background="{DynamicResource PanelBrush}"
+                BorderBrush="#D29922" BorderThickness="1" CornerRadius="12" Padding="14,12" Margin="0,0,0,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="NoticeTitle" Text="NDI Runtime não encontrado" FontWeight="Bold" Foreground="#D29922" FontSize="14"/>
+                    <TextBlock x:Name="NoticeText" Text="Instale o NDI Runtime (gratuito) para receber. Ele é instalado à parte e não vem com este programa." Style="{StaticResource Hint}" Margin="0,3,0,0"/>
+                </StackPanel>
+                <Button x:Name="NoticeBtn" Grid.Column="1" Style="{StaticResource BtnPrimary}" Content="Ver como instalar" Click="Guide_Click" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Tela principal -->
+        <Grid x:Name="MainView" Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="300"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,14,0">
+                <DockPanel>
+                    <TextBlock x:Name="PreviewTitle" DockPanel.Dock="Top" Text="Prévia" Style="{StaticResource CardTitle}"/>
+                    <Border DockPanel.Dock="Top" Background="{DynamicResource Panel2Brush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="9" Padding="10,7" Margin="0,0,0,10">
+                        <DockPanel LastChildFill="True">
+                            <Button x:Name="ZoomResetBtn" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Restaurar" Click="Zoom_Reset_Click" Margin="12,0,0,0"/>
+                            <TextBlock x:Name="OutSizeText" DockPanel.Dock="Right" Style="{StaticResource Hint}" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                            <TextBlock x:Name="FpsText" DockPanel.Dock="Right" Style="{StaticResource Hint}" VerticalAlignment="Center" Margin="14,0,0,0" Text="— fps"/>
+                            <TextBlock x:Name="ZoomLbl" DockPanel.Dock="Left" Style="{StaticResource Hint}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <Slider x:Name="ZoomSlider" Minimum="100" Maximum="300" Value="100" VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </Border>
+                    <Border Background="#050809" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="0" ClipToBounds="True">
+                        <Viewbox Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Grid x:Name="PreviewGrid" Width="1600" Height="900" RenderTransformOrigin="0.5,0.5">
+                                <Image x:Name="PreviewImage" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock x:Name="PreviewText" Text="Selecione uma fonte NDI para iniciar" Foreground="{DynamicResource MutBrush}"
+                                           FontSize="48" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Margin="160"/>
+                                <Border x:Name="LostBanner" Visibility="Collapsed" VerticalAlignment="Top" Background="#D29922" Padding="24,12" CornerRadius="0">
+                                    <TextBlock x:Name="LostText" Foreground="#0B1118" FontWeight="Bold" FontSize="30" Text="Sinal interrompido · reconectando…"/>
+                                </Border>
+                                <!-- Alças do recorte: linha fina tracejada, quadradinhos nos cantos e nos lados -->
+                                <Canvas x:Name="CropLayer" Background="Transparent" ClipToBounds="True" MouseMove="CropLayer_Move" MouseLeftButtonUp="CropLayer_Up">
+                                    <Rectangle x:Name="CropBox" Stroke="{DynamicResource AcBrush}" StrokeThickness="3" StrokeDashArray="8 6" Fill="Transparent" Cursor="SizeAll" MouseLeftButtonDown="Box_Down"/>
+                                    <Rectangle x:Name="GuideV" Width="2" Height="900" Fill="{DynamicResource AcBrush}" Visibility="Collapsed" IsHitTestVisible="False"/>
+                                    <Rectangle x:Name="GuideH" Width="1600" Height="2" Fill="{DynamicResource AcBrush}" Visibility="Collapsed" IsHitTestVisible="False"/>
+                                    <Border x:Name="CropInfo" Background="#D90B1118" Padding="12,5" Visibility="Collapsed" IsHitTestVisible="False">
+                                        <TextBlock x:Name="CropInfoText" Foreground="{DynamicResource TxBrush}" FontSize="26" FontWeight="SemiBold"/>
+                                    </Border>
+                                    <Rectangle x:Name="HandleTL" Tag="TL" Width="30" Height="30" Fill="{DynamicResource AcBrush}" Stroke="{DynamicResource BgBrush}" StrokeThickness="3" Cursor="SizeNWSE" MouseLeftButtonDown="Handle_Down"/>
+                                    <Rectangle x:Name="HandleTR" Tag="TR" Width="30" Height="30" Fill="{DynamicResource AcBrush}" Stroke="{DynamicResource BgBrush}" StrokeThickness="3" Cursor="SizeNESW" MouseLeftButtonDown="Handle_Down"/>
+                                    <Rectangle x:Name="HandleBL" Tag="BL" Width="30" Height="30" Fill="{DynamicResource AcBrush}" Stroke="{DynamicResource BgBrush}" StrokeThickness="3" Cursor="SizeNESW" MouseLeftButtonDown="Handle_Down"/>
+                                    <Rectangle x:Name="HandleBR" Tag="BR" Width="30" Height="30" Fill="{DynamicResource AcBrush}" Stroke="{DynamicResource BgBrush}" StrokeThickness="3" Cursor="SizeNWSE" MouseLeftButtonDown="Handle_Down"/>
+                                    <Rectangle x:Name="HandleT" Tag="T" Width="24" Height="24" Fill="{DynamicResource AcBrush}" Stroke="{DynamicResource BgBrush}" StrokeThickness="3" Cursor="SizeNS" MouseLeftButtonDown="Handle_Down"/>
+                                    <Rectangle x:Name="HandleB" Tag="B" Width="24" Height="24" Fill="{DynamicResource AcBrush}" Stroke="{DynamicResource BgBrush}" StrokeThickness="3" Cursor="SizeNS" MouseLeftButtonDown="Handle_Down"/>
+                                    <Rectangle x:Name="HandleL" Tag="L" Width="24" Height="24" Fill="{DynamicResource AcBrush}" Stroke="{DynamicResource BgBrush}" StrokeThickness="3" Cursor="SizeWE" MouseLeftButtonDown="Handle_Down"/>
+                                    <Rectangle x:Name="HandleR" Tag="R" Width="24" Height="24" Fill="{DynamicResource AcBrush}" Stroke="{DynamicResource BgBrush}" StrokeThickness="3" Cursor="SizeWE" MouseLeftButtonDown="Handle_Down"/>
+                                </Canvas>
+                            </Grid>
+                        </Viewbox>
+                    </Border>
+                </DockPanel>
+            </Border>
+
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+            <StackPanel>
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock x:Name="ConnTitle" Text="Conexão" Style="{StaticResource CardTitle}"/>
+                        <TextBlock x:Name="SourceLabel" Text="Fonte NDI" Style="{StaticResource Hint}" Margin="0,0,0,6"/>
+                        <ComboBox x:Name="SourceBox" SelectionChanged="SourceBox_SelectionChanged"/>
+                        <TextBlock x:Name="SearchHint" Style="{StaticResource Hint}" Margin="0,6,0,0"/>
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="RefreshBtn" Style="{StaticResource Btn}" Content="Atualizar" Click="Refresh_Click"/>
+                            <Button x:Name="ConnectBtn" Grid.Column="2" Style="{StaticResource BtnPrimary}" Content="Conectar" Click="Connect_Click"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock x:Name="OutTitle" Text="Saída para o telão" Style="{StaticResource CardTitle}"/>
+                        <TextBlock x:Name="MonitorLabel" Text="Monitor de saída" Style="{StaticResource Hint}" Margin="0,0,0,6"/>
+                        <ComboBox x:Name="MonitorBox" SelectionChanged="MonitorBox_SelectionChanged"/>
+                        <CheckBox x:Name="AudioBox" Content="Reproduzir áudio" IsChecked="True" Margin="0,12,0,0" Checked="Audio_Changed" Unchecked="Audio_Changed"/>
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="MeterLabel" Text="Nível de áudio" Style="{StaticResource Hint}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <Border x:Name="MeterTrack" Grid.Column="1" Height="8" Background="{DynamicResource LineBrush}" CornerRadius="4" ClipToBounds="True" VerticalAlignment="Center">
+                                <Border x:Name="MeterFill" HorizontalAlignment="Left" Background="{DynamicResource OkBrush}" Width="0"/>
+                            </Border>
+                        </Grid>
+                        <TextBlock x:Name="MeterState" Style="{StaticResource Hint}" Margin="0,4,0,0"/>
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="VolLabel" Style="{StaticResource Hint}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <Slider x:Name="VolumeSlider" Grid.Column="1" Minimum="0" Maximum="100" Value="80" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="VolValue" Grid.Column="2" Style="{StaticResource Hint}" Margin="10,0,0,0" MinWidth="36" TextAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+                        <Button x:Name="ShowBtn" Style="{StaticResource BtnPrimary}" Content="Exibir telão" Click="Show_Click" IsEnabled="False" Margin="0,14,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="CropTitle" Text="Recorte" Style="{StaticResource CardTitle}"/>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,8">
+                            <RadioButton x:Name="ModeCut" GroupName="CropMode" Style="{StaticResource SegRadio}" Content="Recortar" Checked="CropMode_Changed"/>
+                            <RadioButton x:Name="ModeShape" GroupName="CropMode" Style="{StaticResource SegRadio}" Content="Mudar formato" Checked="CropMode_Changed" Margin="6,0,0,0"/>
+                        </StackPanel>
+                        <StackPanel x:Name="FitPanel" Margin="0,0,0,8" Visibility="Collapsed">
+                            <TextBlock x:Name="ShapeFormatLbl" Style="{StaticResource Hint}" Margin="0,0,0,6"/>
+                            <WrapPanel x:Name="RatioPanel" Margin="0,0,0,4">
+                                <RadioButton GroupName="Ratio" Tag="4:3" Content="4:3" Style="{StaticResource Chip}" Checked="Ratio_Changed"/>
+                                <RadioButton GroupName="Ratio" Tag="16:9" Content="16:9" Style="{StaticResource Chip}" Checked="Ratio_Changed"/>
+                                <RadioButton GroupName="Ratio" Tag="16:10" Content="16:10" Style="{StaticResource Chip}" Checked="Ratio_Changed"/>
+                                <RadioButton GroupName="Ratio" Tag="21:9" Content="21:9" Style="{StaticResource Chip}" Checked="Ratio_Changed"/>
+                                <RadioButton GroupName="Ratio" Tag="1:1" Content="1:1" Style="{StaticResource Chip}" Checked="Ratio_Changed"/>
+                                <RadioButton x:Name="ChipManual" GroupName="Ratio" Tag="manual" Content="Manual" Style="{StaticResource Chip}" Checked="Ratio_Changed"/>
+                            </WrapPanel>
+                            <CheckBox x:Name="FitStretchBox" Margin="0,6,0,0" Checked="Fit_Changed" Unchecked="Fit_Changed"/>
+                            <TextBlock x:Name="FitHint" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="22,2,0,0"/>
+                        </StackPanel>
+                        <TextBlock x:Name="CropLeftLabel" Text="Esquerda" Style="{StaticResource Hint}"/>
+                        <Slider x:Name="CropLeft" Minimum="0" Maximum="50" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="Crop_Changed"/>
+                        <TextBlock x:Name="CropRightLabel" Text="Direita" Style="{StaticResource Hint}" Margin="0,6,0,0"/>
+                        <Slider x:Name="CropRight" Minimum="0" Maximum="50" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="Crop_Changed"/>
+                        <TextBlock x:Name="CropTopLabel" Text="Topo" Style="{StaticResource Hint}" Margin="0,6,0,0"/>
+                        <Slider x:Name="CropTop" Minimum="0" Maximum="50" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="Crop_Changed"/>
+                        <TextBlock x:Name="CropBottomLabel" Text="Base" Style="{StaticResource Hint}" Margin="0,6,0,0"/>
+                        <Slider x:Name="CropBottom" Minimum="0" Maximum="50" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="Crop_Changed"/>
+                        <Button x:Name="CropResetBtn" Style="{StaticResource Btn}" Content="Restaurar recorte" Click="CropReset_Click" Margin="0,12,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Tela Como usar -->
+        <Grid x:Name="HowView" Grid.Row="2" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock x:Name="HowTitle" Text="COMO USAR" Style="{StaticResource CardTitle}" Margin="0,0,0,10"/>
+            <StackPanel Grid.Row="1">
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel><TextBlock x:Name="H1" Text="1 · Instale o NDI Runtime" FontWeight="Bold" Foreground="{DynamicResource TxBrush}"/><TextBlock x:Name="H1t" Text="Abra a página da última versão no GitHub e baixe o NDI Runtime gratuito. Ele é necessário para receber." Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,0,0,12"/></StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel><TextBlock x:Name="H2" Text="2 · Abra o transmissor" FontWeight="Bold" Foreground="{DynamicResource TxBrush}"/><TextBlock x:Name="H2t" Text="No outro computador, abra o ZL Transmitter e inicie a transmissão." Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,0,0,12"/></StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel><TextBlock x:Name="H3" Text="3 · Escolha a fonte" FontWeight="Bold" Foreground="{DynamicResource TxBrush}"/><TextBlock x:Name="H3t" Text="Clique em Atualizar e aguarde a fonte aparecer. Selecione e clique em Conectar." Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,0,0,12"/></StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel><TextBlock x:Name="H4" Text="4 · Exiba no telão" FontWeight="Bold" Foreground="{DynamicResource TxBrush}"/><TextBlock x:Name="H4t" Text="Escolha o monitor de saída e clique em Exibir telão. Para sair, pressione Esc." Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,0,0,12"/></StackPanel>
+                </Border>
+            </StackPanel>
+            <StackPanel Grid.Row="2" HorizontalAlignment="Center" Margin="0,10,0,0">
+                <Button x:Name="HowBack" Style="{StaticResource Btn}" Content="Voltar" Click="BackToMain_Click" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Tela Sobre (padrão da aba Sobre dos programas ZL) -->
+        <ScrollViewer x:Name="AboutView" Grid.Row="2" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+            <StackPanel MaxWidth="716" HorizontalAlignment="Stretch">
+                <!-- Cartão do programa -->
+                <Border Padding="18" CornerRadius="14" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
+                        Background="{DynamicResource Panel2Brush}" Margin="0,0,0,16">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="pack://application:,,,/zl-receiver.png" Width="88" Height="88" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <StackPanel VerticalAlignment="Center" Margin="16,0,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontSize="28" FontWeight="Black" Foreground="{DynamicResource TxBrush}">ZL <Run Foreground="{DynamicResource AcBrush}">Receiver</Run></TextBlock>
+                                <Border Margin="12,6,0,0" Padding="10,2" CornerRadius="99" Background="#44000000" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1">
+                                    <TextBlock x:Name="AboutVersion" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource MutBrush}"/>
+                                </Border>
+                            </StackPanel>
+                            <TextBlock x:Name="AboutDesc" TextWrapping="Wrap" Foreground="{DynamicResource MutBrush}" Margin="0,4,0,0"/>
+                            <TextBlock x:Name="AboutTm" TextWrapping="Wrap" Style="{StaticResource Hint}" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Cartão de atualizações -->
+                <Border CornerRadius="12" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Background="{DynamicResource Panel2Brush}" Margin="0,0,0,16">
+                    <StackPanel>
+                        <Grid Margin="14,13">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="↻" FontSize="18" Foreground="{DynamicResource AcBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock x:Name="UpdTitle" FontWeight="Bold" Foreground="{DynamicResource TxBrush}"/>
+                                <TextBlock x:Name="UpdText" Style="{StaticResource Hint}"/>
+                            </StackPanel>
+                            <Button x:Name="UpdBtn" Grid.Column="2" Style="{StaticResource Btn}" Click="Update_Click"/>
+                        </Grid>
+                        <Grid Margin="14,10" Background="Transparent">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="AutoTitle" Foreground="{DynamicResource TxBrush}"/>
+                                <TextBlock x:Name="AutoText" Style="{StaticResource Hint}"/>
+                            </StackPanel>
+                            <CheckBox x:Name="AutoUpdateBox" Grid.Column="1" IsChecked="True" Checked="AutoUpdate_Changed" Unchecked="AutoUpdate_Changed"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Três botões: Site, Apoiar, Licenças -->
+                <UniformGrid Columns="3" Margin="0,0,0,16">
+                    <Button x:Name="SiteBtn" Style="{StaticResource Btn}" Click="Site_Click" Margin="0,0,8,0" Padding="12,12" HorizontalContentAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="pack://application:,,,/1byte-simbolo.png" Width="26" Height="26" Margin="0,0,11,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="SiteTitle" FontWeight="Bold"/>
+                                <TextBlock Text="1bytelabs.com.br" Style="{StaticResource Hint}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="SupportTile" Style="{StaticResource BtnPrimary}" Click="Support_Click" Margin="0,0,8,0" Padding="12,12" HorizontalContentAlignment="Left">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="SupportTitle" FontWeight="Bold"/>
+                            <TextBlock x:Name="SupportSub" Opacity="0.85"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="LicTile" Style="{StaticResource Btn}" Click="Licenses_Click" Padding="12,12" HorizontalContentAlignment="Left">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="LicTitle" FontWeight="Bold"/>
+                            <TextBlock x:Name="LicSub" Style="{StaticResource Hint}"/>
+                        </StackPanel>
+                    </Button>
+                </UniformGrid>
+
+                <!-- Rodapé -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,12">
+                    <Image Source="pack://application:,,,/1byte-simbolo.png" Width="16" Height="16" Margin="0,0,7,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <TextBlock x:Name="AboutFooter" Style="{StaticResource Hint}"/>
+                </StackPanel>
+                <Button x:Name="AboutBack" Style="{StaticResource Btn}" Content="Voltar" Click="BackToMain_Click" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Barra de status -->
+        <Grid Grid.Row="3" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal">
+                <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="{DynamicResource MutBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBlock x:Name="StatusText" Foreground="{DynamicResource MutBrush}" FontSize="12"/>
+            </StackPanel>
+            <TextBlock x:Name="FonteText" HorizontalAlignment="Right" Foreground="{DynamicResource MutBrush}" FontSize="12"/>
+        </Grid>
+    </Grid>
+</Window>

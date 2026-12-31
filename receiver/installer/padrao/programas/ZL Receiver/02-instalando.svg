@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="462" viewBox="0 0 680 462">
+<defs><radialGradient id="lat" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(44 32) scale(286 387)"><stop offset="0" stop-color="#b96999"/><stop offset=".55" stop-color="#681e5b"/><stop offset="1" stop-color="#230a1e"/></radialGradient><filter id="som" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-opacity=".5"/></filter></defs>
+<rect x="0" y="0" width="680" height="462" rx="8" fill="#2b2b2b" stroke="none"/>
+<rect x="0" y="0" width="680" height="32" rx="8" fill="#202020" stroke="none"/>
+<rect y="24" width="680" height="8" fill="#202020"/>
+<svg x="8" y="8" width="16" height="16" viewBox="0 0 1024 1024">
+<defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B0558C"/><stop offset="1" stop-color="#6E2060"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="225" fill="url(#tg)"/>
+<text x="512" y="650" font-family="Segoe UI, Arial" font-weight="900" font-size="470" fill="#ffffff" text-anchor="middle">ZR</text>
+</svg>
+<text x="30" y="21" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#ffffff">ZL Receiver versão 0.1.0 - Instalador</text>
+<text x="575" y="21" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#cccccc">—</text>
+<text x="658" y="21" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#cccccc">✕</text>
+<rect y="32" width="220" height="430" fill="url(#lat)"/>
+<g filter="url(#som)"><svg x="58" y="140" width="104" height="104" viewBox="0 0 1024 1024">
+<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B0558C"/><stop offset="1" stop-color="#6E2060"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="225" fill="url(#lg)"/>
+<text x="512" y="650" font-family="Segoe UI, Arial" font-weight="900" font-size="470" fill="#ffffff" text-anchor="middle">ZR</text>
+</svg></g>
+<text x="110" y="279" font-family="'Segoe UI', sans-serif" font-size="24" font-weight="900" fill="#ffffff" text-anchor="middle">ZL Receiver</text>
+<text x="110" y="309" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#ded8ff" text-anchor="middle">Recebe NDI na rede local</text>
+<text x="110" y="327" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#ded8ff" text-anchor="middle">e mostra no telão.</text>
+<text x="110" y="383" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#beb4eb" text-anchor="middle">1Byte Labs · versão 0.1.0</text>
+<text x="246" y="79" font-family="'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#ffffff">Instalando…</text>
+<text x="246" y="103" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#ffffff">62%</text>
+<rect x="246" y="118" width="408" height="10" rx="2" fill="#2f2f2f" stroke="#444444"/>
+<rect x="246" y="118" width="253" height="10" rx="2" fill="#4cc2ff" stroke="none"/>
+<rect x="246" y="144" width="408" height="263" rx="4" fill="#1f1f1f" stroke="#444444"/>
+<text x="252" y="158" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">ZLReceiver.exe</text>
+<text x="252" y="171" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">THIRD_PARTY_NOTICES.md</text>
+<text x="252" y="184" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">recursos\arquivo-01.dll</text>
+<text x="252" y="197" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">recursos\arquivo-02.dll</text>
+<text x="252" y="210" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">recursos\arquivo-03.dll</text>
+<text x="252" y="223" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">recursos\arquivo-04.dll</text>
+<text x="252" y="236" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">recursos\arquivo-05.dll</text>
+<text x="252" y="249" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">recursos\arquivo-06.dll</text>
+<text x="252" y="262" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">recursos\arquivo-07.dll</text>
+<text x="252" y="275" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">recursos\arquivo-08.dll</text>
+<text x="252" y="288" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">recursos\arquivo-09.dll</text>
+<text x="252" y="301" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">recursos\arquivo-10.dll</text>
+<text x="252" y="314" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">recursos\arquivo-11.dll</text>
+<text x="252" y="327" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">recursos\arquivo-12.dll</text>
+<text x="252" y="340" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">recursos\arquivo-13.dll</text>
+<text x="252" y="353" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">recursos\arquivo-14.dll</text>
+<text x="252" y="366" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">recursos\arquivo-15.dll</text>
+<text x="252" y="379" font-family="Consolas, monospace" font-size="11" font-weight="400" fill="#e8e8e8">recursos\arquivo-16.dll</text>
+<rect x="595" y="429" width="75" height="23" rx="4" fill="#333333" stroke="#454545"/>
+<text x="632" y="445" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#ffffff" text-anchor="middle">Cancelar</text>
+</svg>

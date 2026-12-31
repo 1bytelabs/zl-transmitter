@@ -13,3 +13,6 @@ zl-transmitter.json
 .vs/
 *.user
 app/lib/
+
+receiver/app/publish/
+receiver/installer/output/
