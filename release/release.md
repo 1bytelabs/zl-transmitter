@@ -25,6 +25,28 @@ Envia a tela deste computador pela rede local, em NDI, para qualquer receptor co
 *Configurar tela virtual: ativar, desativar e remover o driver*
 
 ---
-**Assets**: `ZLTransmitter-Setup-0.6.0.exe` (9 MB)
+
+## ZL Receiver 0.1.0
+
+Recebe uma fonte NDI da rede local e mostra em tela cheia em um telão, projetor ou outra tela. Útil quando o lugar não tem um programa de apresentação, como ProPresenter ou Rolirix.
+
+### Novidades
+- Lista das fontes NDI da rede local, com atualização
+- Exibição em tela cheia no monitor escolhido, com áudio para a saída
+- Recorte da imagem ou mudança de formato (4:3, 16:9, 16:10, 21:9, 1:1 ou manual), com opção de achatar
+- Zoom e volume na prévia, nível de áudio e FPS recebido
+- Tradução em português, inglês e espanhol, com tema claro, escuro ou do sistema
+
+### Como instalar
+1. Instale o [NDI Runtime](https://ndi.link/NDIRedistV6) (gratuito). Ele é necessário para receber e não vem com o programa. Se faltar, o programa avisa ao abrir e mostra o botão para esta página.
+2. Baixe `ZLReceiver-Setup-0.1.0.exe` em **Assets**, abaixo.
+3. Execute o instalador e aceite o pedido de administrador do Windows.
+
+### Capturas
+![Tela principal do ZL Receiver: prévia, conexão, saída para a tela e recorte](https://raw.githubusercontent.com/1bytelabs/zl-transmitter/main/assets/captura-receiver.png)
+*Tela principal do ZL Receiver: prévia, conexão, saída para a tela e recorte*
+
+---
+**Assets**: `ZLTransmitter-Setup-0.6.0.exe` (9 MB) · `ZLReceiver-Setup-0.1.0.exe` (6 MB)
 
 Um produto 1Byte Labs · gratuito e de código aberto
