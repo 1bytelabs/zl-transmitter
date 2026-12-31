@@ -1,21 +1,45 @@
-<p align="center"><img src="assets/capa.png" alt="ZL Transmitter — 1Byte Labs" width="100%" /></p>
+<div align="center">
 
-# ZL Transmitter
+<picture><source media="(max-width: 600px)" srcset="assets/readme/banner-m.svg"><img src="assets/readme/banner.svg" width="100%" alt="ZL TRANSMITTER — 1Byte Labs" /></picture>
 
 Envia a tela deste computador pela rede local, em NDI, para qualquer receptor compatível. Ideal para levar a imagem para o OBS ou outro programa de outra máquina.
 
 Aplicativo da [1Byte Labs](https://github.com/1bytelabs). Gratuito e de código aberto, licença MIT.
 
-**[Baixar o instalador](https://github.com/1bytelabs/zl-transmitter/releases/latest)** · [Apoiar o projeto](https://livepix.gg/1bytelabs) · [1bytelabs.com.br](https://1bytelabs.com.br)
+<a href="https://github.com/1bytelabs/zl-transmitter/releases/latest"><img src="assets/readme/baixar.svg" width="200" alt="Baixar o instalador" /></a>
+<a href="https://livepix.gg/1bytelabs"><img src="assets/readme/apoiar.svg" width="200" alt="Apoiar o projeto" /></a>
+<a href="https://1bytelabs.com.br"><img src="assets/readme/site.svg" width="200" alt="1bytelabs.com.br" /></a>
 
-## O que faz
-- Envio da tela inteira (monitor) ou de uma janela escolhida
-- Modo rápido e modo protegido, que envia só para o IP autorizado depois que você liberar
-- Bloqueio automático da imagem quando WhatsApp ou Telegram aparecem na tela de envio (com permissão opcional)
-- Envio do áudio deste computador, com a saída de áudio escolhida
-- Tela virtual: uma tela extra do Windows, para apresentar com anotações
-- Fica na bandeja do Windows, com a opção de iniciar com o Windows
-- Português, inglês e espanhol
+<picture><source media="(max-width: 600px)" srcset="assets/readme/t-recursos-m.svg"><img src="assets/readme/t-recursos.svg" width="100%" alt="O que faz" /></picture>
+
+<p><img src="assets/readme/r1.svg" width="300" alt="Envio da tela inteira (monitor) ou de uma janela escolhida" />
+<img src="assets/readme/r2.svg" width="300" alt="Modo rápido e modo protegido, que envia só para o IP autorizado depois que você liberar" /></p>
+
+<p><img src="assets/readme/r3.svg" width="300" alt="Bloqueio automático da imagem quando WhatsApp ou Telegram aparecem na tela de envio (com permissão opcional)" />
+<img src="assets/readme/r4.svg" width="300" alt="Envio do áudio deste computador, com a saída de áudio escolhida" /></p>
+
+<p><img src="assets/readme/r5.svg" width="300" alt="Tela virtual: uma tela extra do Windows, para apresentar com anotações" />
+<img src="assets/readme/r6.svg" width="300" alt="Fica na bandeja do Windows, com a opção de iniciar com o Windows" /></p>
+
+<p><img src="assets/readme/r7.svg" width="300" alt="Português, inglês e espanhol" /></p>
+
+<picture><source media="(max-width: 600px)" srcset="assets/readme/t-telas-m.svg"><img src="assets/readme/t-telas.svg" width="100%" alt="Telas" /></picture>
+
+<img src="assets/captura-principal.png" width="100%" alt="Tela principal: fonte, acesso, privacidade, áudio e tela virtual" />
+
+<sub>Tela principal: fonte, acesso, privacidade, áudio e tela virtual</sub>
+
+<img src="assets/captura-tela-virtual.png" width="100%" alt="Configurar tela virtual: ativar, desativar e remover o driver" />
+
+<sub>Configurar tela virtual: ativar, desativar e remover o driver</sub>
+
+<img src="assets/captura-receiver.png" width="100%" alt="Tela principal do ZL Receiver: prévia, conexão, saída para a tela e recorte" />
+
+<sub>Tela principal do ZL Receiver: prévia, conexão, saída para a tela e recorte</sub>
+
+<picture><source media="(max-width: 600px)" srcset="assets/readme/t-mais-m.svg"><img src="assets/readme/t-mais.svg" width="100%" alt="Mais informações" /></picture>
+
+</div>
 
 ## Instalação
 1. Instale o **NDI Runtime** (gratuito), pelo [link oficial da Vizrt NDI AB](https://ndi.link/NDIRedistV6). Ele é necessário para transmitir e não vem com o ZL Transmitter.
