@@ -1,9 +1,9 @@
 bin/
 obj/
 publish/
-app/publish/
-installer/build/
-installer/output/
+src/app/publish/
+src/installer/build/
+src/installer/output/
 referencias/
 release-capturas.txt
 release-novidades.txt
@@ -12,7 +12,7 @@ release-novidades.txt
 zl-transmitter.json
 .vs/
 *.user
-app/lib/
+src/app/lib/
 
-receiver/app/publish/
-receiver/installer/output/
+src/receiver/app/publish/
+src/receiver/installer/output/

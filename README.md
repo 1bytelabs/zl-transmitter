@@ -8,7 +8,7 @@ Aplicativo da [1Byte Labs](https://github.com/1bytelabs). Gratuito e de código 
 
 <a href="https://github.com/1bytelabs/zl-transmitter/releases/latest"><img src="assets/readme/baixar.svg" width="200" alt="Baixar o instalador" /></a>
 <a href="https://livepix.gg/1bytelabs"><img src="assets/readme/apoiar.svg" width="200" alt="Apoiar o projeto" /></a>
-<a href="https://1bytelabs.com.br"><img src="assets/readme/site.svg" width="200" alt="1bytelabs.com.br" /></a>
+<a href="https://www.youtube.com/@1bytelabs"><img src="assets/readme/youtube.svg" width="200" alt="YouTube da 1Byte Labs" /></a>
 
 <picture><source media="(max-width: 600px)" srcset="assets/readme/t-recursos-m.svg"><img src="assets/readme/t-recursos.svg" width="100%" alt="O que faz" /></picture>
 
@@ -74,10 +74,10 @@ O instalador ainda não tem assinatura digital do editor: o Windows pode mostrar
 Precisa do SDK do .NET 8 e, para o instalador, do Inno Setup 6.
 
 ```powershell
-dotnet publish app\ZLTransmitter.csproj -c Release -r win-x64 --self-contained false -o app\publish
+dotnet publish src\app\ZLTransmitter.csproj -c Release -r win-x64 --self-contained false -o src\app\publish
 ```
 
-O instalador é gerado pelo `installer\zl-transmitter.iss` no Inno Setup 6.
+O instalador é gerado pelo `src\installer\zl-transmitter.iss` no Inno Setup 6.
 
 ## Aviso sobre NDI
 NDI® é uma tecnologia da Vizrt NDI AB, usada sob o SDK NDI. NDI® é uma marca registrada da Vizrt NDI AB. Este programa não tem parceria nem é afiliado à Vizrt NDI AB.
